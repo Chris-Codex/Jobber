@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* 1) Register font files (from /public) */
+@font-face {
+  font-family: "InterVar";
+  src: url("/Inter-VariableFont_opsz,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "LoraVar";
+  src: url("/Lora-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+/* 2) Create Tailwind font tokens (Tailwind v4) */
+@theme {
+  --font-inter: "InterVar", sans-serif;
+  --font-lora: "LoraVar", serif;
+}
+
+/* 3) Optional: make Inter the default app font */
+@layer base {
+  body {
+    font-family: var(--font-inter);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-lora);
+  }
+}
